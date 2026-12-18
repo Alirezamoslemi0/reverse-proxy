@@ -76,6 +76,7 @@ func main() {
 		w.Header().Set("X-Served-By", name)
 		w.WriteHeader(resp.StatusCode)
 		io.Copy(w, resp.Body)
+		fmt.Fprintln(w, "Hello! The frontend successfully communicated with the backend.")
 	})
 
 	log.Printf("%s listening on :%s with prefix %s", name, port, prefix)
